@@ -42,7 +42,7 @@ export default function Hero() {
                          </div>
                     </div>
                     <div></div>
-                    <TerminalWindow className="md:max-w-4xl"/>
+                    <TerminalWindow className="md:w-full"/>
                </div>
           </section>
      );
