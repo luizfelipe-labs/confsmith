@@ -36,7 +36,7 @@ export default function Nav() {
                <div className="flex gap-2  md:gap-7">
                     <Link
                          href="/"
-                         className="flex bg-zinc-900 group items-center text-violet-50 px-2 rounded-lg hover:bg-zinc-400 transition-colors duration-300 border border-secondary dark:bg-slate-200 dark:text-background md:px-3 md:py-1"
+                         className="flex bg-zinc-900 group items-center text-violet-50 px-2 rounded-lg hover:bg-zinc-400 transition-colors duration-300 border  dark:bg-slate-200 dark:text-background md:px-3 md:py-1"
                     >
                          <span className="font-semibold text-sm md:text-2xl">
                               Editor
