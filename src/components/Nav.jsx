@@ -1,6 +1,5 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import LogoSwitcher from "./Logo";
 import Link from "next/link";
 import Logo from "./Logo";
 
@@ -9,7 +8,7 @@ export default function Nav() {
           <nav className="sticky flex p-5 justify-between border-b border-violet-500/20 items-center md:text-2xl md:px-10 md:my-2">
                <div className="flex gap-15 text-base">
                     <Logo className="md:w-40 h-auto"/>
-                    <div className="gap-5 hidden md:flex font-medium">
+                    <div className="gap-5 hidden lg:flex font-medium">
                          <Link
                               href="/"
                               className="flex hover:bg-zinc-200 hover:text-violet-600/70 md:bg-background md:hover:bg-zinc-900 md:hover:text-pink-100 transition-colors bg-slate-50/40 rounded-2xl p-2 items-center"
