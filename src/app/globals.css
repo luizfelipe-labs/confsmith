@@ -1,23 +1,41 @@
 @import "tailwindcss";
 
+/* Cores base: tema claro por padrão */
 :root {
      --background: #ffffff;
      --foreground: #171717;
 }
 
-@theme inline {
-     --color-primary: var(--color-rose-500);
-     --color-secondary: var(--color-pink-500);
-     --color-background: var(--background);
-     --color-foreground: var(--foreground);
-     --font-sans: var(--font-mona-sans), sans-serif;
-     --font-mono: var(--font-geist-mono);
+/* Tema escuro, seguindo a preferência do sistema */
+@media (prefers-color-scheme: dark) {
+     :root {
+          --background: #0a0a0a;
+          --foreground: #ededed;
+     }
 }
 
+/* "inline": valores que apontam para outras variáveis */
+@theme inline {
+     /* Cores da marca */
+     --color-primary: var(--color-rose-500);
+     --color-secondary: var(--color-pink-500);
+
+     /* Cores que mudam entre claro e escuro */
+     --color-background: var(--background);
+     --color-foreground: var(--foreground);
+
+     /* Fontes */
+     --font-sans: var(--font-mona-sans), sans-serif;
+     --font-mono: var(--font-geist-mono), monospace;
+}
+
+/* Valores fixos: animações */
 @theme {
-     --animate-rise: rise ease-in forwards 3s;
+     --animate-rise: rise 3s ease-in forwards;
+     --animate-blink: blink 1s step-end infinite;
+
      @keyframes rise {
-          from {
+          0% {
                opacity: 0;
                transform: translateY(100%);
           }
@@ -42,18 +60,11 @@
                transform: translateY(-100%);
           }
      }
-     --animate-blink: blink step-end 1s infinite;
+
      @keyframes blink {
           50% {
                opacity: 0;
           }
-     }
-}
-
-@media (prefers-color-scheme: dark) {
-     :root {
-          --background: #0a0a0a;
-          --foreground: #ededed;
      }
 }
 
