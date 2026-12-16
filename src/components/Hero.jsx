@@ -3,12 +3,13 @@ import Nav from "./Nav";
 import RotatingWord from "./RotatingWord";
 import TerminalWindow from "./TerminalWindow";
 import Link from "next/link";
+import About from "./About";
 
 export default function Hero() {
      return (
           <section className="bg-linear-to-bl from-background via-background to-violet-800/10">
                <Nav />
-               <div className="xl:flex lg:justify-between lg:px-30 mt-3">
+               <div className="xl:flex lg:justify-between lg:px-30 my-3 mb-10">
                     <div className="flex flex-col py-5 gap-5 px-5 lg:px-0">
                          <div className="flex items-center gap-2">
                               <Circle className="fill-primary stroke-0 size-2" />
@@ -69,6 +70,9 @@ export default function Hero() {
                          </Link>
                     </div>
                     <TerminalWindow />
+               </div>
+               <div className="gap-5 mt-20 font-stretch-125% flex flex-col">
+                    <About/> 
                </div>
           </section>
      );
