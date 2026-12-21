@@ -1,79 +1,88 @@
-import { Check, ChevronRight, Circle } from "lucide-react";
+import { ArrowUpRight, Check, Circle } from "lucide-react";
+import Link from "next/link";
+import About from "./About";
 import Nav from "./Nav";
 import RotatingWord from "./RotatingWord";
 import TerminalWindow from "./TerminalWindow";
-import Link from "next/link";
-import About from "./About";
+
+const REPO_URL = "https://github.com/luizfelipe-labs/confsmith";
+
+const beneficios = [
+     "Feito para rodar 100% no navegador",
+     "Sem cadastro, sem servidor",
+     "Tudo local, nada é enviado",
+];
 
 export default function Hero() {
      return (
-          <section className="bg-linear-to-bl from-background via-background to-violet-800/10">
+          <section className="relative bg-linear-to-bl from-background via-background to-violet-800/10">
                <Nav />
-               <div className="xl:flex lg:justify-between lg:px-30 my-3 mb-10">
-                    <div className="flex flex-col py-5 gap-5 px-5 lg:px-0">
-                         <div className="flex items-center gap-2">
-                              <Circle className="fill-primary stroke-0 size-2" />
-                              <p className="text-xs font-medium">
-                                   GERADOR DE CONFIGURAÇÕES
+
+               <div className="mt-3 mb-10 lg:px-30 xl:flex xl:justify-between">
+                    <div className="flex flex-col gap-5 px-5 py-5 lg:px-0">
+                         <div className="flex flex-wrap items-center gap-2">
+                              <Circle className="size-2 fill-primary stroke-0" />
+                              <p className="text-xs font-medium uppercase">
+                                   Gerador de configurações
                               </p>
+                              <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                                   Em desenvolvimento
+                              </span>
                          </div>
-                         <div className="gap-5 flex flex-col">
+
+                         <div className="flex flex-col gap-5">
                               <div className="w-full lg:max-w-4xl">
-                                   <h1 className="text-3xl font-stretch-125% font-semibold md:text-6xl">
+                                   <h1 className="text-3xl font-semibold font-stretch-125% md:text-6xl">
                                         Da ideia à configuração, sem decorar{" "}
-                                        <RotatingWord className="text-primary" />
+                                        <RotatingWord className="text-secondary" />
                                    </h1>
                               </div>
-                              <div className="text-sm md:text-lg text-balance md:max-w-4xl">
+
+                              <div className="text-sm text-balance md:text-lg lg:max-w-4xl">
                                    <ul className="flex flex-col gap-2">
-                                        <li className="flex gap-2 items-center">
-                                             <Check className="size-4.5 md:size-6 text-secondary stroke-6 bg-pink-100 dark:bg-slate-700 rounded-full p-1" />{" "}
-                                             Roda 100% no navegador
-                                        </li>
-                                        <li className="flex gap-2 items-center">
-                                             <Check className="size-4.5 md:size-6 text-secondary stroke-6 bg-pink-100 dark:bg-slate-700 rounded-full p-1" />{" "}
-                                             Sem cadastro, sem servidor
-                                        </li>
-                                        <li className="flex gap-2 items-center">
-                                             <Check className="size-4.5 md:size-6 text-secondary stroke-6 bg-pink-100 dark:bg-slate-700 rounded-full p-1" />{" "}
-                                             Tudo local, nada é enviado
-                                        </li>
+                                        {beneficios.map((texto) => (
+                                             <li
+                                                  key={texto}
+                                                  className="flex items-center gap-2"
+                                             >
+                                                  <Check className="size-4.5 rounded-full bg-pink-100 stroke-6 p-1 text-secondary md:size-6 dark:bg-slate-700" />
+                                                  {texto}
+                                             </li>
+                                        ))}
                                    </ul>
-                                   <div className="hidden md:flex flex-row mb-5 items-center gap-4 my-10">
-                                        <Link
-                                             href="/"
-                                             className="md:text-3xl bg-linear-to-l from-secondary via-50%  to-primary flex w-fit p-2 items-center text-slate-50 rounded-lg font-semibold hover:scale-95 hover:bg-red-800 transition-transform"
+
+                                   <div className="mt-5 flex flex-col items-start gap-4 md:mt-10 md:mb-5 md:flex-row md:items-center">
+                                        <a
+                                             href={REPO_URL}
+                                             target="_blank"
+                                             rel="noopener noreferrer"
+                                             className="flex w-fit items-center rounded-lg bg-linear-to-l from-secondary via-100% via-foreground dark:via-background to-foreground dark:to-background p-2 text-base font-semibold text-slate-50 transition-transform hover:scale-[0.98] md:text-3xl"
                                         >
-                                             Experimentar agora
-                                             <ChevronRight />
-                                        </Link>
+                                             Acompanhar no GitHub
+                                             <ArrowUpRight />
+                                        </a>
                                         <Link
-                                             href="/"
-                                             className="text-sm border-b-2 border-zinc-400 p-1 relative after:w-0 after:h-0.5 after:left-0 after:-bottom-0.5 after:absolute after:transition-all after:z-50 after:bg-primary hover:after:w-full hover:scale-97 transition-all duration-1000 after:duration-500"
+                                             href="#how-it-works"
+                                             className="relative border-b-2 border-zinc-400 p-1 text-sm transition-all duration-1000 hover:scale-97 after:absolute after:-bottom-0.5 after:left-0 after:z-50 after:h-0.5 after:w-0 after:bg-secondary after:transition-all after:duration-500 hover:after:w-full"
                                         >
-                                             {"</> Ver como funciona"}
+                                             {"</> Ver como vai funcionar"}
                                         </Link>
                                    </div>
                               </div>
                          </div>
                     </div>
-                    <div className="flex flex-col mb-5 w-fit justify-center gap-4 mx-5 md:hidden">
-                         <Link
-                              href="/"
-                              className="md:text-3xl bg-linear-to-l from-secondary via-50%  to-primary flex w-fit p-2 items-center text-slate-50 rounded-lg font-semibold hover:scale-95 hover:bg-red-800 transition-transform"
-                         >
-                              Experimentar agora
-                              <ChevronRight />
-                         </Link>
-                         <Link href="/" className="text-sm">
-                              {"</> Ver como funciona"}
-                         </Link>
-                    </div>
+
                     <TerminalWindow />
                </div>
-               <div className="gap-5 mt-20 font-stretch-125% flex flex-col">
-                    <About/> 
+
+               <div className="mt-20">
+                    <About />
                </div>
+
+               <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-b from-transparent to-background"
+               />
           </section>
      );
 }
