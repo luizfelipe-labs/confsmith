@@ -1,47 +1,44 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
-
+import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Logo from "./Logo";
 
+const links = [
+     { href: "#recursos", label: "Ferramentas" },
+     { href: "#how-it-works", label: "Como funciona" },
+];
+
 export default function Nav() {
      return (
-          <nav className="sticky flex p-5 justify-between border-b border-violet-500/20 items-center md:text-2xl md:px-10 md:my-2">
-               <div className="flex gap-15 text-base">
-                    <Logo className="md:w-40 h-auto"/>
-                    <div className="gap-5 hidden lg:flex font-medium">
-                         <Link
-                              href="/"
-                              className="flex hover:bg-zinc-200 hover:text-violet-600/70 md:bg-background md:hover:bg-zinc-900 md:hover:text-pink-100 transition-colors bg-slate-50/40 rounded-2xl p-2 items-center"
-                         >
-                              Recursos
-                              <ChevronDown className="size-5" />
-                         </Link>
-                         <Link
-                              href="/"
-                              className="flex hover:bg-zinc-200 hover:text-violet-600/70 md:bg-background md:hover:bg-zinc-900 md:hover:text-pink-100 transition-colors bg-slate-50/40 rounded-2xl p-2 items-center"
-                         >
-                              Como funciona
-                              <ChevronDown className="size-5" />
-                         </Link>
-                         <Link
-                              href="/"
-                              className="flex hover:bg-zinc-200 hover:text-violet-600/70 md:bg-background md:hover:bg-zinc-900 md:hover:text-pink-100 transition-colors bg-slate-50/40 rounded-2xl p-2 items-center"
-                         >
-                              Tecnologias
-                              <ChevronDown className="size-5" />
-                         </Link>
-                    </div>
+          <nav
+               aria-label="Principal"
+               className="sticky top-0 z-50 flex items-center justify-between border-b border-foreground/10 bg-background/80 p-5 backdrop-blur-md md:px-10 md:text-2xl"
+          >
+               <div className="flex items-center gap-15 text-base">
+                    <Logo className="h-auto md:w-40" />
+                    <ul className="hidden gap-6 font-medium lg:flex">
+                         {links.map((link) => (
+                              <li key={link.href}>
+                                   <Link
+                                        href={link.href}
+                                        className="relative block py-1 transition-colors hover:text-primary after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100"
+                                   >
+                                        {link.label}
+                                   </Link>
+                              </li>
+                         ))}
+                    </ul>
                </div>
-               <div className="flex gap-2  md:gap-7">
+
+               <div className="flex gap-2 md:gap-7">
                     <Link
                          href="/"
-                         className="flex bg-zinc-900 group items-center text-violet-50 px-2 rounded-lg hover:bg-zinc-400 transition-colors duration-300 border  dark:bg-slate-200 dark:text-background md:px-3 md:py-1"
+                         className="group flex items-center rounded-lg border bg-zinc-900 px-2 text-violet-50 transition-colors duration-300 hover:bg-zinc-400 md:px-3 md:py-1 dark:bg-slate-200 dark:text-background"
                     >
-                         <span className="font-semibold text-sm md:text-2xl">
+                         <span className="text-sm font-semibold md:text-2xl">
                               Editor
                          </span>
-                         <ChevronRight className="size-4 stroke-4 transition-translate group-hover:translate-x-2 duration-300" />
+                         <ChevronRight className="size-4 stroke-4 transition-transform duration-300 group-hover:translate-x-2" />
                     </Link>
                     <a
                          href="https://github.com/luizfelipe-labs/confsmith"
@@ -53,7 +50,7 @@ export default function Nav() {
                               width={35}
                               height={35}
                               alt=""
-                              className="dark:invert hover:bg-violet-200 dark:hover:bg-white rounded-full p-1  transition-colors duration-350  "
+                              className="rounded-full p-1 transition-colors duration-350 hover:bg-violet-200 dark:invert dark:hover:bg-white"
                          />
                          <span className="sr-only">
                               Repositório do ConfSmith no GitHub (abre em nova
