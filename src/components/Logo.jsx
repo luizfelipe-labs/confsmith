@@ -2,6 +2,7 @@ export default function Logo({
      className = " ",
      NameclassName = "fill-slate-800 dark:fill-slate-50",
      cursorClassName = "fill-primary",
+     animated = true,
 }) {
      return (
           <svg
@@ -46,9 +47,8 @@ export default function Logo({
                          d="M105.641 17.292V1.232H108.391V5.192L108.325 7.502H109.073L108.325 8.14C108.325 7.14267 108.611 6.36533 109.183 5.808C109.77 5.25067 110.569 4.972 111.581 4.972C112.769 4.972 113.715 5.368 114.419 6.16C115.138 6.952 115.497 8.01533 115.497 9.35V17.292H112.747V9.636C112.747 8.90267 112.557 8.338 112.175 7.942C111.794 7.546 111.259 7.348 110.569 7.348C109.895 7.348 109.359 7.55333 108.963 7.964C108.582 8.37467 108.391 8.96133 108.391 9.724V17.292H105.641Z"
                     />
                     <path
-                         id="cursor"
                          d="M119.416 17.292H129.916V19.792H119.416V17.292Z"
-                         className="animate-blink"
+                         className={animated ? "animate-blink motion-reduce:animate-none" : ""}
                     />
                </g>
           </svg>
