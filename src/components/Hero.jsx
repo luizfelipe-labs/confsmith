@@ -1,7 +1,5 @@
 import { ArrowUpRight, Check, Circle } from "lucide-react";
 import Link from "next/link";
-import About from "./About";
-import Nav from "./Nav";
 import RotatingWord from "./RotatingWord";
 import TerminalWindow from "./TerminalWindow";
 
@@ -13,19 +11,23 @@ const beneficios = [
      "Tudo local, nada é enviado",
 ];
 
+const focusRing =
+     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+
 export default function Hero() {
      return (
-          <section className="relative bg-linear-to-bl from-background via-background to-violet-800/10">
-               <Nav />
-
-               <div className="mt-3 mb-10 lg:px-30 xl:flex xl:justify-between">
+          <section className="relative bg-linear-to-bl from-background via-background to-primary/10 pt-3 pb-20">
+               <div className="lg:px-30 xl:flex xl:justify-between">
                     <div className="flex flex-col gap-5 px-5 py-5 lg:px-0">
                          <div className="flex flex-wrap items-center gap-2">
-                              <Circle className="size-2 fill-primary stroke-0" />
+                              <Circle
+                                   aria-hidden="true"
+                                   className="size-2 fill-primary stroke-0"
+                              />
                               <p className="text-xs font-medium uppercase">
                                    Gerador de configurações
                               </p>
-                              <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                              <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-medium text-pink-700 dark:text-primary">
                                    Em desenvolvimento
                               </span>
                          </div>
@@ -34,7 +36,7 @@ export default function Hero() {
                               <div className="w-full lg:max-w-4xl">
                                    <h1 className="text-3xl font-semibold font-stretch-125% md:text-6xl">
                                         Da ideia à configuração, sem decorar{" "}
-                                        <RotatingWord className="text-secondary" />
+                                        <RotatingWord className="text-primary" />
                                    </h1>
                               </div>
 
@@ -45,7 +47,10 @@ export default function Hero() {
                                                   key={texto}
                                                   className="flex items-center gap-2"
                                              >
-                                                  <Check className="size-4.5 rounded-full bg-pink-100 stroke-6 p-1 text-secondary md:size-6 dark:bg-slate-700" />
+                                                  <Check
+                                                       aria-hidden="true"
+                                                       className="size-4.5 shrink-0 rounded-full bg-primary/15 stroke-6 p-1 text-primary md:size-6"
+                                                  />
                                                   {texto}
                                              </li>
                                         ))}
@@ -56,14 +61,20 @@ export default function Hero() {
                                              href={REPO_URL}
                                              target="_blank"
                                              rel="noopener noreferrer"
-                                             className="flex w-fit items-center rounded-lg bg-linear-to-l from-secondary via-100% via-foreground dark:via-background to-foreground dark:to-background p-2 text-base font-semibold text-slate-50 transition-transform hover:scale-[0.98] md:text-3xl"
+                                             className={`flex w-fit items-center gap-1 rounded-lg bg-linear-to-t from-primary to-foreground to-20% px-3 py-2 text-sm font-medium text-background transition-transform hover:scale-[0.98] md:px-4 md:py-3 md:text-2xl ${focusRing}`}
                                         >
                                              Acompanhar no GitHub
-                                             <ArrowUpRight />
+                                             <ArrowUpRight
+                                                  aria-hidden="true"
+                                                  className="size-4 md:size-6"
+                                             />
+                                             <span className="sr-only">
+                                                  (abre em nova aba)
+                                             </span>
                                         </a>
                                         <Link
                                              href="#how-it-works"
-                                             className="relative border-b-2 border-zinc-400 p-1 text-sm transition-all duration-1000 hover:scale-97 after:absolute after:-bottom-0.5 after:left-0 after:z-50 after:h-0.5 after:w-0 after:bg-secondary after:transition-all after:duration-500 hover:after:w-full"
+                                             className={`relative block border-b-2 border-zinc-400 px-1 py-2 text-sm transition-colors duration-300 hover:text-primary after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100 ${focusRing}`}
                                         >
                                              {"</> Ver como vai funcionar"}
                                         </Link>
@@ -73,10 +84,6 @@ export default function Hero() {
                     </div>
 
                     <TerminalWindow />
-               </div>
-
-               <div className="mt-20">
-                    <About />
                </div>
 
                <div
