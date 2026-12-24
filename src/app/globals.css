@@ -17,8 +17,8 @@
 /* "inline": valores que apontam para outras variáveis */
 @theme inline {
      /* Cores da marca */
-     --color-primary: var(--color-zinc-400);
-     --color-secondary: var(--color-pink-500);
+     --color-primary: var(--color-rose-500);
+     --color-secondary: var(--color-zinc-500);
 
      /* Cores que mudam entre claro e escuro */
      --color-background: var(--background);

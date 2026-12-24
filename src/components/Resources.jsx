@@ -9,7 +9,8 @@ const STATUS = {
      },
      "in-progress": {
           label: "Em desenvolvimento",
-          className: "border-primary/30 bg-primary/10 text-primary",
+          className:
+               "border-primary/30 bg-primary/10 text-pink-700 dark:text-primary",
      },
      available: {
           label: "Disponível",
@@ -65,7 +66,7 @@ export default function Resources() {
      return (
           <section
                id="recursos"
-               className="flex scroll-mt-20 flex-col gap-8 px-5 pb-20 lg:px-30"
+               className="flex scroll-mt-20 flex-col gap-8 px-5 pt-10 pb-20 lg:px-30"
           >
                <div className="flex flex-col gap-2">
                     <span className="font-mono text-xs tracking-wide text-foreground/60">

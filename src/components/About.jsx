@@ -46,7 +46,7 @@ function Line({ line }) {
      if (keywords.includes(first)) {
           return (
                <>
-                    <span className="font-semibold text-secondary">
+                    <span className="font-semibold text-sky-500">
                          {first}
                     </span>{" "}
                     {rest.join(" ")}
